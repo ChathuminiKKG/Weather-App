@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+
+<div class="weather-background" id="weatherBackground">
+    <div class="weather-animation" id="weatherAnimation"></div>
+</div>
+
+
+    <div class="container">
+
+        <h1>Weather App</h1>
+
+<button id="themeButton" onclick="toggleTheme()">
+    🌙 Dark Mode
+</button>
+
+        <p class="subtitle">Check the weather in your city</p>
+
+        <div class="search-box">
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button onclick="searchWeather()">Search</button>
+        </div>
+
+        <button class="location-btn" onclick="getLocation()">
+            Use My Location
+        </button>
+
+
+
+<button class="settings-btn" onclick="toggleSettings()">
+    ⚙️ Settings
+</button>
+
+<div class="settings-section" id="settingsSection">
+
+    <h2>Settings</h2>
+
+    <div class="setting-item">
+        <label>Temperature Unit</label>
+
+        <select id="tempUnit" onchange="applySettings()">
+            <option value="celsius">Celsius (°C)</option>
+            <option value="fahrenheit">Fahrenheit (°F)</option>
+        </select>
+    </div>
+
+    <div class="setting-item">
+        <label>Wind Speed Unit</label>
+
+        <select id="windUnit" onchange="applySettings()">
+            <option value="kmh">Kilometers (km/h)</option>
+            <option value="mph">Miles (mph)</option>
+        </select>
+    </div>
+
+    <div class="setting-item">
+        <label>App Theme</label>
+
+        <select id="themeSelect" onchange="applySettings()">
+            <option value="light">Light Mode</option>
+            <option value="dark">Dark Mode</option>
+        </select>
+    </div>
+
+    <!-- <button class="clear-btn" onclick="clearHistory()">
+        Clear Search History
+    </button> -->
+
+</div>
+
+
+
+
+<div class="history-section">
+
+    <h2>Recent Searches</h2>
+
+    <div id="historyList" class="history-list">
+    </div>
+
+    <button class="clear-btn" onclick="clearHistory()">
+        Clear History
+    </button>
+
+</div>
+
+
+        
+
+        <p id="message"></p>
+
+        <div class="weather-card">
+
+            <h2 id="cityName">City Name</h2>
+            <p id="date">Current Weather</p>
+
+            <div class="weather-icon" id="weatherIcon">🌤️</div>
+
+            <h1 id="temperature">--°C</h1>
+            <h3 id="condition">Weather Condition</h3>
+
+            <div class="weather-details">
+
+                <div class="detail">
+                    <h3>💧</h3>
+                    <p>Humidity</p>
+                    <h3 id="humidity">--%</h3>
+                </div>
+
+                <div class="detail">
+                    <h3>💨</h3>
+                    <p>Wind Speed</p>
+                    <h3 id="wind">-- km/h</h3>
+                </div>
+
+                <div class="detail">
+                    <h3>🌡️</h3>
+                    <p>Feels Like</p>
+                    <h3 id="feelsLike">--°C</h3>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- hourly forecast section -->
+<div class="hourly-section">
+
+    <h2>Hourly Forecast</h2>
+
+    <div id="hourlyForecast" class="hourly-list">
+
+    </div>
+
+</div>
+
+    <!-- additional weather information section -->
+
+<div class="extra-section">
+
+    <h2>Weather Details</h2>
+
+    <div class="extra-grid">
+
+        <div class="extra-card">
+            <span>🌅</span>
+            <p>Sunrise</p>
+            <h3 id="sunrise">--:--</h3>
+        </div>
+
+        <div class="extra-card">
+            <span>🌇</span>
+            <p>Sunset</p>
+            <h3 id="sunset">--:--</h3>
+        </div>
+
+        <div class="extra-card">
+            <span>☀️</span>
+            <p>UV Index</p>
+            <h3 id="uvIndex">--</h3>
+        </div>
+
+        <div class="extra-card">
+            <span>🌧️</span>
+            <p>Rainfall</p>
+            <h3 id="rainfall">-- mm</h3>
+        </div>
+
+    </div>
+
+</div>
+
+
+    <!-- 7 Days Forecast -->
+<div class="forecast-section">
+
+    <h2>7 Days Forecast</h2>
+
+    <div id="forecast" class="forecast-list">
+
+        <!-- Forecast data will appear here -->
+
+    </div>
+
+</div>
+
+
+    </div>
+
+    <script src="JS/script.js"></script>
+</body>
+</html>
